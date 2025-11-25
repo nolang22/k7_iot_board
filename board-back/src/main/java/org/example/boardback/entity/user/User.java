@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
                 @UniqueConstraint(name = "uk_users_username", columnNames = "username"),
                 @UniqueConstraint(name = "uk_users_email", columnNames = "email"),
                 @UniqueConstraint(name = "uk_users_nickname", columnNames = "nickname"),
-                @UniqueConstraint(name = "uk_users_provider_id", columnNames = {"provider", "providerId"})
+                @UniqueConstraint(name = "uk_users_provider_provider_id", columnNames = {"provider", "provider_id"})
         }
 )
 @Getter
@@ -57,7 +57,7 @@ public class User extends BaseTimeEntity {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<UserRole> userRoles = new HashSet<>();
 
-    // == OAuth2 필드 ==
+    // OAuth2 필드
     // 1) 가입 경로 (LOCAL / GOOGLE / KAKAO / NAVER)
     @Enumerated(EnumType.STRING)
     @Column(name = "provider", length = 20, nullable = false)

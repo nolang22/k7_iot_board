@@ -92,15 +92,15 @@ VALUES
 ('user10', 'pw10', 'user10@mail.com', '판다2', 'FEMALE', 'LOCAL', TRUE, NOW(), NOW());
 
 # =====================
-# 3️. 권한 / 매핑
+# 3️⃣ 권한 / 매핑
 # =====================
 CREATE TABLE roles (
 	role_name VARCHAR(30) PRIMARY KEY,
-    CONSTRAINT `chk_roles_role_name` CHECK(role_name IN ('ROLE_USER', 'ROLE_ADMIN', 'ROLE_MANAGER'))
+    CONSTRAINT `chk_roles_role_name` CHECK(role_name IN ('USER', 'ADMIN', 'MANAGER'))
 )
 ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO roles VALUES ('ROLE_ADMIN'), ('ROLE_MANAGER'), ('ROLE_USER');
+INSERT INTO roles VALUES ('ADMIN'), ('MANAGER'), ('USER');
 
 CREATE TABLE user_roles (
 	id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -115,15 +115,15 @@ CREATE TABLE user_roles (
 ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO user_roles (user_id, role_name) VALUES
-(1, 'ROLE_ADMIN'),
-(2, 'ROLE_MANAGER'), (3, 'ROLE_MANAGER'), (4, 'ROLE_MANAGER'), (5, 'ROLE_MANAGER'),
-(6, 'ROLE_MANAGER'), (7, 'ROLE_MANAGER'),
-(8, 'ROLE_USER'), (9, 'ROLE_USER'), (10, 'ROLE_USER'),
-(11, 'ROLE_USER'), (12, 'ROLE_USER'), (13, 'ROLE_USER'),
-(14, 'ROLE_USER'), (15, 'ROLE_USER');
+(1, 'ADMIN'),
+(2, 'MANAGER'), (3, 'MANAGER'), (4, 'MANAGER'), (5, 'MANAGER'),
+(6, 'MANAGER'), (7, 'MANAGER'),
+(8, 'USER'), (9, 'USER'), (10, 'USER'),
+(11, 'USER'), (12, 'USER'), (13, 'USER'),
+(14, 'USER'), (15, 'USER');
 
 # =====================
-# 4️. Refresh Tokens
+# 4️⃣ Refresh Tokens
 # =====================
 CREATE TABLE refresh_tokens (
 	id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -145,7 +145,7 @@ INSERT INTO refresh_tokens (user_id, token, expiry, created_at, updated_at) VALU
 (5, 'sampletoken_u4', DATE_ADD(NOW(), INTERVAL 30 DAY), NOW(), NOW());
 
 # =====================
-# 5️. 게시판 / 카테고리
+# 5️⃣ 게시판 / 카테고리
 # =====================
 CREATE TABLE board_categories (
 	id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -204,7 +204,7 @@ VALUES
 ('스프링 정보', 'Bean Scope 정리', 10, FALSE, 15, 8, NOW(), NOW());
 
 # =====================
-# 6️. 게시글 파일 매핑
+# 6️⃣ 게시글 파일 매핑
 # =====================
 CREATE TABLE board_files (
 	id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -217,7 +217,7 @@ CREATE TABLE board_files (
 ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 # =====================
-# 7️. 댓글 / 좋아요 / 임시글
+# 7️⃣ 댓글 / 좋아요 / 임시글
 # =====================
 CREATE TABLE comments (
 	id BIGINT AUTO_INCREMENT PRIMARY KEY,

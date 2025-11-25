@@ -29,14 +29,14 @@ import java.util.Map;
 public class CustomOAuth2UserService extends DefaultOAuth2UserService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
-    // User 엔티티를 Spring Security 에서 사용하는 userPrincipal로 변환하는 매퍼
+    // User 엔티티를 Spring Security에서 사용하는 UserPrincipal로 변환하는 매퍼
     private final UserPrincipalMapper userPrincipalMapper;
 
-    /*
-        OAuth2 로그인 시 provider(google, kakao, naver)로부터 사요자 정보를 가져와
-            , 프로젝트 서비스의 User 엔티티로 저장/업데이트 한 뒤
-            >> 최종적으로, Spring Security가 이해할 수 있는 OAuth2user(userPrincipal) 형태로 리턴
-    */
+    /**
+     * OAuth2 로그인 시 provider(google, kakao, naver)로부터 사용자 정보를 가져와
+     *  , 프로젝트 서비스의 User 엔티티로 저장/업데이트 한 뒤
+     *  >> 최종적으로, Spring Security가 이해할 수 있는 OAuth2User(UserPrincipal) 형태로 리턴
+     * */
     @Override
     @Transactional
     public OAuth2User loadUser(OAuth2UserRequest userRequest) throws OAuth2AuthenticationException {
@@ -64,7 +64,6 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
             case "naver" -> AuthProvider.NAVER;
             default -> throw new IllegalArgumentException("지원하지 않는 provider: " + registrationId);
         };
-
     }
 
     private OAuth2UserInfo convertToUserInfo(AuthProvider provider, Map<String, Object> attributes) {
@@ -76,24 +75,24 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
         };
     }
 
-    /*
-        provider + providerId를 기준으로 User를 조회하여
-
-        1) 이미 존재하면: 이름/이메일 등 프로필 정보를 최신 상태로 업데이트
-        2) 존재하지 않으면: 신규 소셜 로그인 User를 생성한 뒤 ROLE_USER 부여
-
-        최종적으로 User 엔티티 반환
-    */
+    /**
+     * provider + providerId를 기준으로 User를 조회하여
+     *
+     * 1) 이미 존재하면: 이름/이메일 등 프로필 정보를 최신 상태로 업데이트
+     * 2) 존재하지 않으면: 신규 소셜 로그인 User를 생성한 뒤 ROLE_USER 부여
+     *
+     * 최종적으로 User 엔티티 반환
+     * */
     @Transactional
     protected User upsertUser(AuthProvider provider, OAuth2UserInfo userInfo) {
-        // 소셜 서비스에서 제공하는 고유 사용자 ID (구글 sub, 카카오 id 등)
+        // 소셜 서비으세서 제공하는 고유 사용자 ID (구글 sub, 카카오 id 등)
         String providerId = userInfo.getId();
 
         // 소셜에서 가져온 데이터 저장
         String email = userInfo.getEmail();
         String name = userInfo.getName();
 
-        // provider +providerId 조합으로 User 조회
+        // provider + providerId 조합으로 User 조회
         // - 동일 provider 안에는 providerId가 유니크
         // - 다른 provider는 providerId가 같더라도 구분 가능
         return userRepository.findByProviderAndProviderId(provider, providerId)
@@ -104,12 +103,12 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
                     return user;
                 })
                 .orElseGet(() -> {
-                    // 2) 처음 로그인하는 유저인 경유 -> 새 User 엔티티 생성
+                    // 2) 처음 로그인하는 유저인 경우 -> 새 User 엔티티 생성
                     User newUser = User.createOauthUser(
-                            provider,
-                            providerId,
-                            email,
-                            name
+                        provider,
+                        providerId,
+                        email,
+                        name
                     );
 
                     // 기본 권한 ROLE_USER를 DB에서 조회
@@ -123,5 +122,4 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
                     return userRepository.save(newUser);
                 });
     }
-
 }

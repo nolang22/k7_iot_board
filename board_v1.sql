@@ -8,7 +8,7 @@ SET NAMES utf8mb4;				# 클라이언트와 MySQL 서버 간의 문자 인코딩 
 SET FOREIGN_KEY_CHECKS = 0;		# 외래 키 제약 조건 검사를 일시적으로 끄는 설정
 
 # === 기존 테이블 제거 === #
-DROP TABLE IF EXISTS board_files;
+DROP TABLE IF EXISTS post_files;
 DROP TABLE IF EXISTS file_infos;
 
 DROP TABLE IF EXISTS comments;
@@ -62,7 +62,7 @@ CREATE TABLE users (
     CONSTRAINT `uk_users_username` UNIQUE(username),
     CONSTRAINT `uk_users_email` UNIQUE(email),
     CONSTRAINT `uk_users_nickname` UNIQUE(nickname),
-    CONSTRAINT `uk_users_provider_id` UNIQUE(provider, provider_id),
+    CONSTRAINT `uk_users_provider_provider_id` UNIQUE(provider, provider_id),
     
     CONSTRAINT `chk_users_gender` CHECK(gender IN ('MALE', 'FEMALE', 'OTHER', 'NONE')),
     CONSTRAINT `chk_users_provider` CHECK(provider IN ('LOCAL', 'GOOGLE', 'KAKAO', 'NAVER')),
@@ -77,12 +77,16 @@ CREATE TABLE users (
 # === ROLES (권한) === #
 CREATE TABLE roles (
 	role_name VARCHAR(30) PRIMARY KEY,
-    CONSTRAINT `chk_roles_role_name` CHECK(role_name IN ('ROLE_USER', 'ROLE_ADMIN', 'ROLE_MANAGER'))
+    CONSTRAINT `chk_roles_role_name` CHECK(role_name IN ('USER', 'ADMIN', 'MANAGER'))
 )
 	ENGINE=InnoDB
     DEFAULT CHARSET = utf8mb4
     COLLATE = utf8mb4_unicode_ci
     COMMENT = '사용자 권한 테이블';
+    
+INSERT INTO roles
+VALUES
+	("USER"), ("ADMIN"), ("MANAGER");
 
 # === USER_ROLES (유저-권한 매핑) === #
 CREATE TABLE user_roles (
