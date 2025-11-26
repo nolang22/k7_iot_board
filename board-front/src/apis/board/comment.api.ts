@@ -1,4 +1,4 @@
-//! comment.api.ts
+//* comment.api.ts
 
 import { publicApi, privateApi } from "../common/axiosInstance";
 import type { ResponseDto } from "@/types/common/ResponseDto";

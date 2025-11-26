@@ -29,7 +29,7 @@ type BoardEditorProps = {
   onSaved?: (boardId?: number) => void;
 }
 
-//! 게시글 생성 & 게시글 수정
+//* 게시글 생성 & 게시글 수정
 function BoardEditor({ mode = "create", boardId, onSaved } : BoardEditorProps) {
   // 기존 파일 목록 (편집 모드에서 불러와 체크박스로 유지/삭제)
   const [existingFiles, setExistingFiles] = useState<BoardListResponse>([]);

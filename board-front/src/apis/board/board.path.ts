@@ -1,4 +1,4 @@
-//! board.path.ts
+//* board.path.ts
 
 import { BASE } from "../common/base.path";
 

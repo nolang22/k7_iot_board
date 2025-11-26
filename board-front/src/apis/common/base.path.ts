@@ -1,4 +1,4 @@
-//! base.path.ts
+//* base.path.ts
 // : 모든 path의 기본 prefix
 
 export const API = "/api";

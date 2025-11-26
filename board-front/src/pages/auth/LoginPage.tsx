@@ -28,7 +28,7 @@ function LoginPage() {
   const setUser = useAuthStore(s => s.setUser);
 
   /* 
-  ! 입력 변경 처리
+  * 입력 변경 처리
   */
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm(prev => ({
@@ -38,7 +38,7 @@ function LoginPage() {
   }
 
   /*
-  ! 로그인 처리
+  * 로그인 처리
   : 백엔드에 username/password로 로그인 요청
   - 성공하면 AccessToken 저장
   - /me API 호출하여 사용자 정보 가져오기

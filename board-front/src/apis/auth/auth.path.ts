@@ -1,4 +1,4 @@
-//! auth.path.ts
+//* auth.path.ts
 
 import { BASE } from "../common/base.path"
 
