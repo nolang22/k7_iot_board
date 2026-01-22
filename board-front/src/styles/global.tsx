@@ -1,4 +1,4 @@
-//* global.tsx
+//! global.tsx
 
 import { css, Global } from "@emotion/react"
 
@@ -6,7 +6,7 @@ export const GlobalStyle = () => (
   <Global 
     styles={css`
       /* 
-        * * 전체 선택자: 모든 요소 (실제 요소)
+        ! * 전체 선택자: 모든 요소 (실제 요소)
         > before, after - 해당 속성의 "가상 요소"는 해당 * 전체 선택자 속성에 포함되지 않음
       */
       *, *::before, *::after {
@@ -21,7 +21,7 @@ export const GlobalStyle = () => (
 
       body {
         /* 
-        * font-family: ; 
+        ! font-family: ; 
         */
         background: #f8fafc;
         color: #111827;

@@ -47,7 +47,7 @@ export const useAuthStore = create(
       },
     }),
 
-    //* persist 옵션
+    //! persist 옵션
     // : 모든 localStorage 작업을 자동 처리
     // - 키 이름: AUTH_STORAGE (auth-storage)
     {

@@ -1,18 +1,15 @@
 import { useEffect } from "react";
 import { useAuthStore } from "./stores/auth.store";
 import { userApi } from "./apis/user/user.api";
-import { Link, Route, Routes } from "react-router-dom";
-import LoginPage from "./pages/auth/LoginPage";
-import RegisterPage from "./pages/auth/RegisterPage";
-import OAuth2CallbackPage from "./pages/auth/OAuth2CallbackPage";
 import { GlobalStyle } from "./styles/global";
 import Layout from "./components/layout/Layout";
+import AuthRouter from "./pages/auth/AuthRouter";
+import MainRouter from "./pages/MainRouter";
 
 export default function App() {
   const { isInitialized, accessToken, user, setUser } = useAuthStore();
 
   useEffect(() => {
-    console.log(isInitialized);
     if (!isInitialized) return;
     if (!accessToken) return;
     if (user) return;
@@ -35,30 +32,14 @@ export default function App() {
 
   return (
     <>
-    
       <GlobalStyle />
-      <Layout>
-        <div>Main-Dashboard</div>
-      </Layout>
-
-
       {isLoggedIn ? (
-        // <MainRouter />  // 로그인이 된 경우
-        <>로그인이 된 경우</>
+        <Layout>
+          <MainRouter />
+        </Layout>
       ) : (
-        // <AuthRouter />  // 로그인 필요
-        <>
-          로그인 필요
-          <Link to="/login">로그인</Link>
-          <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            OAuth2 소셜 로그인 콜백
-            <Route path="/oauth2/callback" element={<OAuth2CallbackPage />} />
-          </Routes>
-        </>
+        <AuthRouter />
       )}
-
     </>
   );
 }

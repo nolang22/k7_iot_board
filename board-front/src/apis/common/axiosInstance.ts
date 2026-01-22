@@ -16,7 +16,7 @@ export const privateApi = axios.create({
 });
 
 // ============ Request ============
-//* : Request Interceptor: Access Token 자동 삽입
+//! : Request Interceptor: Access Token 자동 삽입
 privateApi.interceptors.request.use((config) => {
   const { accessToken } = useAuthStore.getState();
 
@@ -53,7 +53,7 @@ privateApi.interceptors.response.use(
     if (error.response?.status === 401 && !original._retry) {
       const { clearAuth, setAccessToken } = useAuthStore.getState();
 
-      //* refresh 중이면 큐에 넣기
+      //! refresh 중이면 큐에 넣기
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failQueue.push({
@@ -66,7 +66,7 @@ privateApi.interceptors.response.use(
         });
       }
 
-      //* refresh 요청을 처음 시작하는 경우
+      //! refresh 요청을 처음 시작하는 경우
       original._retry = true;
       isRefreshing = true;
 

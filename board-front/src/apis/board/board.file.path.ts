@@ -1,4 +1,4 @@
-//* board.file.path.ts
+//! board.file.path.ts
 // : 게시판 파일 관련 프론트엔드 호출용 Path 구조
 
 import { BASE } from "../common/base.path";

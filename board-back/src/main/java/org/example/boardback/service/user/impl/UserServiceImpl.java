@@ -28,7 +28,6 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
 
-
         MeResponseDto dto = MeResponseDto.builder()
                 .id(user.getId())
                 .email(user.getEmail())

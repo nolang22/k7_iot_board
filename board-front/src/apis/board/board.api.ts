@@ -1,4 +1,4 @@
-//* board.api.ts
+//! board.api.ts
 
 import { type ResponseDto } from "@/types/common/ResponseDto";
 import { publicApi, privateApi } from "../common/axiosInstance";

@@ -34,7 +34,7 @@ const SmallBtn = styled.button`
   margin-left: 6px;
 `;
 
-//* 게시글 파일 목록 (조회 / 다운로드 / 삭제)
+//! 게시글 파일 목록 (조회 / 다운로드 / 삭제)
 function BoardFileList({ boardId, onChange }: BoardFileListProps) {
   //^ === HOOKS ===
   const [files, setFiles] = useState<BoardListResponse>([]);

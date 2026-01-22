@@ -1,4 +1,6 @@
-//* board.comment.path.ts
+//! board.comment.path.ts
+
+//! board.comment.path.ts
 
 import { BASE } from "../common/base.path";
 
